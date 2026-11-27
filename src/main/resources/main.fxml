@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+
+<BorderPane fx:controller="com.schemabase.ui.MainController"
+            xmlns:fx="http://javafx.com/fxml"
+            prefWidth="1400" prefHeight="900">
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="Arquivo">
+                    <MenuItem text="Novo Esquema" onAction="#newSchema"/>
+                    <MenuItem text="Abrir" onAction="#openSchema"/>
+                    <MenuItem text="Salvar" onAction="#saveSchema"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Exportar SQL" onAction="#exportSql"/>
+                    <MenuItem text="Gerar Migração" onAction="#generateMigration"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Sair" onAction="#exit"/>
+                </Menu>
+                <Menu text="Editar">
+                    <MenuItem text="Nova Tabela" onAction="#newTable"/>
+                    <MenuItem text="Diagrama ER" onAction="#showErDiagram"/>
+                </Menu>
+                <Menu text="Ajuda">
+                    <MenuItem text="Sobre" onAction="#about"/>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+    <left>
+        <VBox prefWidth="280" style="-fx-background-color: #f8f9fa; -fx-border-color: #dee2e6; -fx-border-width: 0 1 0 0;">
+            <Label text="  Esquema" style="-fx-font-weight: bold; -fx-padding: 10 0 10 15; -fx-font-size: 14;"/>
+            <TreeView fx:id="schemaTree" VBox.vgrow="ALWAYS" style="-fx-border-color: transparent;"/>
+        </VBox>
+    </left>
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <items>
+                <TabPane fx:id="editorTabs" tabClosingPolicy="SELECTED_TAB"/>
+                <TabPane fx:id="previewTabs" tabClosingPolicy="SELECTED_TAB">
+                    <tabs>
+                        <Tab text="SQL Gerado">
+                            <TextArea fx:id="sqlPreview" editable="false" wrapText="false"
+                                      style="-fx-font-family: 'Monospace'; -fx-font-size: 13;"/>
+                        </Tab>
+                        <Tab text="Diagrama ER">
+                            <TextArea fx:id="erPreview" editable="false" wrapText="false"
+                                      style="-fx-font-family: 'Monospace'; -fx-font-size: 13;"/>
+                        </Tab>
+                        <Tab text="Histórico">
+                            <TextArea fx:id="historyPreview" editable="false" wrapText="false"
+                                      style="-fx-font-family: 'Monospace'; -fx-font-size: 13;"/>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </items>
+        </SplitPane>
+    </center>
+    <bottom>
+        <HBox style="-fx-background-color: #edf2f7; -fx-padding: 8 12 8 12;">
+            <Label fx:id="statusLabel" text="SchemaBase pronto"/>
+        </HBox>
+    </bottom>
+</BorderPane>
